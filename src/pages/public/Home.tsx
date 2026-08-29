@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
-  ArrowLeft, ChevronLeft, ClipboardList, Layers, MessageSquareQuote,
-  Search, ShieldCheck, Store, Truck, Wallet,
+  ArrowLeft, ChevronLeft, Layers, MessageSquareQuote,
+  Search, ShieldCheck, Truck, Wallet,
 } from 'lucide-react'
 import { PartSchematic, type SchematicKey } from '@/components/PartSchematic'
 import { ProductCard, ProductCardSkeleton } from '@/components/ProductCard'
@@ -205,26 +205,29 @@ function Hero({ onSearch }: { onSearch: (q: string) => void }) {
         </p>
 
         <form
-            onSubmit={(e) => {
-              e.preventDefault()
-              onSearch(q.trim())
-            }}
-            className="mx-auto mt-9 flex max-w-xl gap-2"
-          >
-            <div className="relative flex-1">
-              <Search size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-steel-400" />
-              <input
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="مثلاً موتور گیرلس ۶۳۰ کیلوگرم"
-                aria-label="جستجوی قطعه"
-                className="h-14 w-full rounded-full border border-steel-700 bg-steel-800/80 pr-12 pl-3 text-[15px] text-white placeholder:text-steel-500 focus:border-signal-400 focus:outline-none focus:ring-4 focus:ring-signal-400/20"
-              />
-            </div>
-            <Button type="submit" size="lg" variant="signal" className="shrink-0 rounded-full px-7">
-              جستجو
-            </Button>
-          </form>
+          onSubmit={(e) => {
+            e.preventDefault()
+            onSearch(q.trim())
+          }}
+          className="mx-auto mt-9 flex max-w-xl gap-2 rounded-full bg-paper/10 p-2 ring-1 ring-white/10 backdrop-blur-sm"
+        >
+          <div className="relative flex-1">
+            <Search
+              size={18}
+              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-steel-400"
+            />
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="مثلاً موتور گیرلس ۶۳۰ کیلوگرم"
+              aria-label="جستجوی قطعه"
+              className="h-12 w-full rounded-full bg-transparent pr-12 pl-3 text-[16px] text-white placeholder:text-steel-500 focus:outline-none"
+            />
+          </div>
+          <Button type="submit" size="lg" variant="signal">
+            جستجو
+          </Button>
+        </form>
 
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
           {quick.map((t) => (
@@ -236,35 +239,6 @@ function Hero({ onSearch }: { onSearch: (q: string) => void }) {
               {t}
             </button>
           ))}
-        </div>
-
-        {/* اقدام‌های اصلی صفحه اول */}
-        <div className="mx-auto mt-10 grid max-w-2xl gap-3 sm:grid-cols-2">
-          <Link to="/panel/projects">
-            <button className="group flex w-full items-center gap-4 rounded-2xl border border-signal-400/40 bg-signal-400/10 p-4 text-right transition-colors hover:bg-signal-400/20">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-signal-400 text-steel-900">
-                <ClipboardList size={20} />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[15px] font-extrabold text-white">ثبت پروژه</span>
-                <span className="block text-[13px] text-steel-400">آسانسورها، محاسبات و استعلام</span>
-              </span>
-              <ArrowLeft size={18} className="mr-auto shrink-0 text-signal-400 transition-transform group-hover:-translate-x-1" />
-            </button>
-          </Link>
-
-          <Link to="/login?role=seller">
-            <button className="group flex w-full items-center gap-4 rounded-2xl border border-steel-700 bg-steel-800/60 p-4 text-right transition-colors hover:border-steel-500">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-steel-700 text-white">
-                <Store size={20} />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[15px] font-extrabold text-white">فروشنده شوید</span>
-                <span className="block text-[13px] text-steel-400">محصول ثبت کنید، پیشنهاد بدهید</span>
-              </span>
-              <ArrowLeft size={18} className="mr-auto shrink-0 text-steel-400 transition-transform group-hover:-translate-x-1" />
-            </button>
-          </Link>
         </div>
 
         <div className="mt-14 flex flex-wrap items-center justify-center gap-x-14 gap-y-6">

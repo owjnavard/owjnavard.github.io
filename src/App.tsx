@@ -24,7 +24,6 @@ const SellerProfile = lazy(() => import('@/pages/public/SellerProfile'))
 const Blog = lazy(() => import('@/pages/public/Blog'))
 const BlogPost = lazy(() => import('@/pages/public/BlogPost'))
 const Login = lazy(() => import('@/pages/public/Login'))
-const About = lazy(() => import('@/pages/public/About'))
 const NotFound = lazy(() => import('@/pages/public/NotFound'))
 
 /* ── پنل خریدار ─────────────────────────────────────────────── */
@@ -35,19 +34,6 @@ const BuyerOrders = lazy(() => import('@/pages/buyer/Orders'))
 const OrderDetail = lazy(() => import('@/pages/buyer/OrderDetail'))
 const Favorites = lazy(() => import('@/pages/buyer/Favorites'))
 const Profile = lazy(() => import('@/pages/buyer/Profile'))
-
-/* ── لایه پروژه (نسخه ۲) ────────────────────────────────────── */
-const ProjectLayout = lazy(() => import('@/layouts/ProjectLayout'))
-const Projects = lazy(() => import('@/pages/project/Projects'))
-const ProjectElevators = lazy(() => import('@/pages/project/Elevators'))
-const ElevatorDetail = lazy(() =>
-  import('@/pages/project/Elevators').then((m) => ({ default: m.ElevatorDetail })),
-)
-const Calculations = lazy(() => import('@/pages/project/Calculations'))
-const ProjectRequests = lazy(() => import('@/pages/project/Requests'))
-const ProjectInventory = lazy(() => import('@/pages/project/Inventory'))
-const ProjectTasks = lazy(() => import('@/pages/project/Tasks'))
-const ProjectHistory = lazy(() => import('@/pages/project/History'))
 
 /* ── پنل فروشنده ────────────────────────────────────────────── */
 const SellerDashboard = lazy(() => import('@/pages/seller/Dashboard'))
@@ -66,9 +52,6 @@ const AdminInquiries = lazy(() => import('@/pages/admin/Inquiries'))
 const AdminOrders = lazy(() => import('@/pages/admin/Orders'))
 const AdminCommission = lazy(() => import('@/pages/admin/Commission'))
 const AdminUsers = lazy(() => import('@/pages/admin/Users'))
-const AdminFormulas = lazy(() => import('@/pages/admin/Formulas'))
-const AdminInstructions = lazy(() => import('@/pages/admin/Instructions'))
-const AdminReports = lazy(() => import('@/pages/admin/Reports'))
 
 export default function App() {
   return (
@@ -87,7 +70,6 @@ export default function App() {
           <Route path="/sellers/:id" element={<SellerProfile />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/about" element={<About />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Navigate to="/login" replace />} />
           <Route path="*" element={<NotFound />} />
@@ -102,18 +84,6 @@ export default function App() {
           <Route path="orders/:id" element={<OrderDetail />} />
           <Route path="favorites" element={<Favorites />} />
           <Route path="profile" element={<Profile />} />
-
-          {/* پروژه‌های من */}
-          <Route path="projects" element={<Projects />} />
-          <Route path="projects/:projectId" element={<ProjectLayout />}>
-            <Route index element={<ProjectElevators />} />
-            <Route path="elevator/:elevatorId" element={<ElevatorDetail />} />
-            <Route path="calc" element={<Calculations />} />
-            <Route path="requests" element={<ProjectRequests />} />
-            <Route path="inventory" element={<ProjectInventory />} />
-            <Route path="tasks" element={<ProjectTasks />} />
-            <Route path="history" element={<ProjectHistory />} />
-          </Route>
         </Route>
 
         {/* پنل فروشنده */}
@@ -125,16 +95,6 @@ export default function App() {
           <Route path="inquiries" element={<SellerInquiries />} />
           <Route path="orders" element={<SellerOrders />} />
           <Route path="settings" element={<SellerSettings />} />
-          <Route path="projects" element={<Projects />} />
-          <Route path="projects/:projectId" element={<ProjectLayout />}>
-            <Route index element={<ProjectElevators />} />
-            <Route path="elevator/:elevatorId" element={<ElevatorDetail />} />
-            <Route path="calc" element={<Calculations />} />
-            <Route path="requests" element={<ProjectRequests />} />
-            <Route path="inventory" element={<ProjectInventory />} />
-            <Route path="tasks" element={<ProjectTasks />} />
-            <Route path="history" element={<ProjectHistory />} />
-          </Route>
         </Route>
 
         {/* پنل مدیریت */}
@@ -146,9 +106,6 @@ export default function App() {
           <Route path="inquiries" element={<AdminInquiries />} />
           <Route path="orders" element={<AdminOrders />} />
           <Route path="commission" element={<AdminCommission />} />
-          <Route path="formulas" element={<AdminFormulas />} />
-          <Route path="instructions" element={<AdminInstructions />} />
-          <Route path="reports" element={<AdminReports />} />
           <Route path="users" element={<AdminUsers />} />
         </Route>
       </Routes>

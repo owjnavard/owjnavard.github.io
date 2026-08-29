@@ -1,9 +1,8 @@
 import { Suspense, useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
-  ArrowRight, BadgeCheck, BarChart3, Boxes, Building2, ClipboardList, FolderTree,
-  FunctionSquare, Heart, LayoutDashboard, LogOut, Menu, MessageSquareQuote, Package,
-  Percent, Settings, ShoppingBag, Users, X,
+  ArrowRight, BadgeCheck, Boxes, ClipboardList, FolderTree, Heart, LayoutDashboard,
+  LogOut, Menu, MessageSquareQuote, Package, Percent, Settings, ShoppingBag, Users, X,
 } from 'lucide-react'
 import { Logo } from '@/components/Navbar'
 import { Spinner } from '@/components/ui'
@@ -34,8 +33,7 @@ const NAVS: Record<Role, { home: string; title: string; items: NavItem[] }> = {
     title: 'پنل خریدار',
     items: [
       { to: '/panel', label: 'نمای کلی', icon: <LayoutDashboard size={16} />, end: true },
-      { to: '/panel/projects', label: 'پروژه‌های من', icon: <Building2 size={16} /> },
-      { to: '/panel/inquiries', label: 'درخواست‌ها', icon: <MessageSquareQuote size={16} /> },
+      { to: '/panel/inquiries', label: 'استعلام‌های من', icon: <MessageSquareQuote size={16} /> },
       { to: '/panel/orders', label: 'سفارش‌ها', icon: <ShoppingBag size={16} /> },
       { to: '/panel/favorites', label: 'علاقه‌مندی‌ها', icon: <Heart size={16} /> },
       { to: '/panel/profile', label: 'پروفایل و آدرس', icon: <Settings size={16} /> },
@@ -46,9 +44,8 @@ const NAVS: Record<Role, { home: string; title: string; items: NavItem[] }> = {
     title: 'پنل فروشنده',
     items: [
       { to: '/seller', label: 'نمای کلی', icon: <LayoutDashboard size={16} />, end: true },
-      { to: '/seller/products', label: 'محصولات من (انبار)', icon: <Package size={16} /> },
-      { to: '/seller/projects', label: 'پروژه‌های من', icon: <Building2 size={16} /> },
-      { to: '/seller/inquiries', label: 'درخواست‌ها', icon: <MessageSquareQuote size={16} /> },
+      { to: '/seller/products', label: 'محصولات من', icon: <Package size={16} /> },
+      { to: '/seller/inquiries', label: 'استعلام‌های دریافتی', icon: <MessageSquareQuote size={16} /> },
       { to: '/seller/orders', label: 'سفارش‌ها', icon: <ShoppingBag size={16} /> },
       { to: '/seller/settings', label: 'اطلاعات فروشگاه', icon: <Settings size={16} /> },
     ],
@@ -61,12 +58,9 @@ const NAVS: Record<Role, { home: string; title: string; items: NavItem[] }> = {
       { to: '/admin/sellers', label: 'فروشندگان', icon: <BadgeCheck size={16} /> },
       { to: '/admin/products', label: 'محصولات', icon: <Boxes size={16} /> },
       { to: '/admin/categories', label: 'دسته‌بندی‌ها', icon: <FolderTree size={16} /> },
-      { to: '/admin/formulas', label: 'فرمول‌نویسی', icon: <FunctionSquare size={16} /> },
-      { to: '/admin/instructions', label: 'وظایف و دستورالعمل‌ها', icon: <ClipboardList size={16} /> },
-      { to: '/admin/inquiries', label: 'استعلام‌ها', icon: <MessageSquareQuote size={16} /> },
+      { to: '/admin/inquiries', label: 'استعلام‌ها', icon: <ClipboardList size={16} /> },
       { to: '/admin/orders', label: 'سفارش‌ها', icon: <ShoppingBag size={16} /> },
       { to: '/admin/commission', label: 'کمیسیون و درآمد', icon: <Percent size={16} /> },
-      { to: '/admin/reports', label: 'گزارش‌ها', icon: <BarChart3 size={16} /> },
       { to: '/admin/users', label: 'کاربران', icon: <Users size={16} /> },
     ],
   },

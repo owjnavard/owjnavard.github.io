@@ -21,11 +21,10 @@ import { PartSchematic, schematicFor } from './PartSchematic'
    ══════════════════════════════════════════════════════════════ */
 
 const MAIN_LINKS = [
-  { to: '/products', label: 'فروشگاه' },
-  { to: '/panel/projects', label: 'ثبت پروژه' },
+  { to: '/products', label: 'محصولات' },
+  { to: '/rfq', label: 'استعلام پروژه' },
   { to: '/sellers', label: 'فروشندگان' },
   { to: '/blog', label: 'بلاگ' },
-  { to: '/about', label: 'درباره ما' },
 ]
 
 export function Navbar() {
